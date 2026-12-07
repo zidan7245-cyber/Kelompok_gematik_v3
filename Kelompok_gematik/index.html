@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaniTech - Smart Farming</title>
+    <link rel="icon" type="image/svg+xml" href="logo.svg" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="dark-mode">
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress" aria-hidden="true"></div>
+
+    <nav class="navbar">
+      <a href="#hero" class="logo" aria-label="TaniTech - Beranda">
+        <svg class="logo-mark" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs><linearGradient id="tt-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d399" /><stop offset="1" stop-color="#047857" /></linearGradient></defs>
+          <rect width="48" height="48" rx="14" fill="url(#tt-bg)" />
+          <path d="M24 37C14 35 10.5 25 12.5 14.5C23 13.5 33.5 17.5 34.5 27.5C35 32.5 31 37 24 37Z" fill="#fff" />
+          <path d="M24 37V27L19 22M24 27L29 22M24 31L28 28" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="19" cy="22" r="2" fill="#059669" /><circle cx="29" cy="22" r="2" fill="#059669" /><circle cx="28" cy="28" r="1.6" fill="#059669" />
+          <path d="M33 9.5a6 6 0 0 1 5.5 5.5M33 5a10.5 10.5 0 0 1 10 10" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".9" />
+        </svg>
+        <span class="logo-text">Tani<span class="gradient-text">Tech</span><span class="logo-dot">.</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#hero">Beranda</a></li>
+        <li><a href="#cara-kerja">Cara Kerja</a></li>
+        <li><a href="#dashboard">Dashboard Lahan</a></li>
+        <li><a href="#ekonomi">Kalkulator Panen</a></li>
+        <li><a href="#dampak">Statistik Dampak</a></li>
+        <li><a href="#edukasi">Fokus SDG</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="theme-toggle" title="Ganti Tema"><i class="bx bx-moon"></i></button>
+        <div class="hamburger" id="hamburger"><i class="bx bx-menu"></i></div>
+      </div>
+    </nav>
+
+    <header class="hero" id="hero">
+      <div class="glow-orb orb-1"></div>
+      <div class="glow-orb orb-2"></div>
+      <div class="badge">Solusi SDG 2 & SDG 9</div>
+      <h1>Sistem Pertanian Cerdas<br />berbasis <span id="typewriter-text" class="gradient-text"></span><span class="cursor">|</span></h1>
+      <p>Pantau lahan, kendalikan alat dari jarak jauh, dan hitung estimasi keuntungan panenmu dalam satu aplikasi.</p>
+      <div class="hero-buttons">
+        <a href="#dashboard" class="btn-primary">Mulai Simulasi IoT</a>
+      </div>
+    </header>
+
+    <div class="section-divider" aria-hidden="true"></div>
+
+    <!-- SECTION 0: Cara Kerja -->
+    <section id="cara-kerja" class="katalog reveal">
+      <div class="section-header">
+        <h2>Cara <span class="gradient-text">Kerja</span></h2>
+        <p>Tiga langkah sederhana, berjalan terus tanpa Anda harus berjaga di lahan.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="project-card glass step"><span class="step-num">1</span><div class="card-icon"><i class="bx bx-broadcast"></i></div><h3>Sensor Membaca</h3><p>Sensor di tanah mengukur kelembapan secara terus-menerus.</p></div>
+        <div class="project-card glass step"><span class="step-num">2</span><div class="card-icon"><i class="bx bx-brain"></i></div><h3>Sistem Memutuskan</h3><p>Jika tanah terlalu kering (di bawah 40%), sistem memutuskan perlu menyiram.</p></div>
+        <div class="project-card glass step"><span class="step-num">3</span><div class="card-icon"><i class="bx bx-water"></i></div><h3>Alat Bekerja</h3><p>Pompa menyala sendiri, lalu mati saat tanah cukup basah. Anda tetap bisa mengambil alih kapan saja.</p></div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: Dashboard Otomatis -->
+    <section id="dashboard" class="katalog reveal">
+      <div class="section-header">
+        <h2>Dashboard <span class="gradient-text">Sensor Lahan</span></h2>
+        <p>Ini simulasi. Nyalakan Simulasi Otomatis agar angka sensor berubah sendiri, atau geser slider untuk mencoba manual.</p>
+      </div>
+      <div class="bento-grid">
+        <div class="project-card glass card-large">
+          <div class="card-header">
+            <div class="card-icon"><i class="bx bx-water"></i></div>
+            <span class="tag">Otomatis</span>
+          </div>
+          <h3>Sensor Kelembapan Tanah</h3>
+          <h2 id="moisture-value" class="stat-value">65%</h2>
+          <p>Status Tanah: <strong id="soil-status" style="color: #34d399">Optimal</strong></p>
+          <div class="slider-container">
+            <input type="range" min="0" max="100" value="65" class="slider" id="moisture-slider" />
+            <div class="slider-labels"><span>Kering (0%)</span><span>Banjir (100%)</span></div>
+          </div>
+          <button id="btn-sim" class="btn-primary btn-sim"><i class="bx bx-play"></i> <span>Simulasi Otomatis</span></button>
+          <div class="chart-wrap">
+            <p class="chart-title">Riwayat Kelembapan (30 pembacaan terakhir)</p>
+            <svg id="chart" viewBox="0 0 400 140" preserveAspectRatio="none" role="img" aria-label="Grafik riwayat kelembapan tanah">
+              <rect x="0" y="56" width="400" height="84" class="zone-ok" />
+              <line x1="0" y1="84" x2="400" y2="84" class="threshold" />
+              <polyline id="chart-line" points="" class="chart-line" />
+            </svg>
+            <div class="chart-legend"><span>Garis putus = batas 40% (pompa menyala)</span></div>
+          </div>
+        </div>
+        <div class="project-card glass">
+          <div class="card-icon"><i class="bx bx-power-off"></i></div>
+          <h3>Sistem Irigasi Air</h3>
+          <div class="pump-indicator" id="pump-indicator">
+            <h2 id="pump-status" class="stat-value pump-text" style="color: #a1a1aa">MATI</h2>
+          </div>
+          <div class="mode-switch" role="group" aria-label="Mode pompa">
+            <button id="mode-auto" class="mode-btn active">Otomatis</button>
+            <button id="mode-manual" class="mode-btn">Manual</button>
+          </div>
+          <div id="manual-row" class="manual-row" hidden>
+            <span>Pompa</span>
+            <label class="switch"><input type="checkbox" id="toggle-pompa" /><span class="slider-switch round"></span></label>
+          </div>
+          <p id="pump-hint" class="pump-hint">Otomatis: menyala saat tanah &lt; 40%, mati setelah &ge; 50%.</p>
+        </div>
+        <div class="project-card glass card-large log-card">
+          <div class="log-head"><h3>Log Aktivitas</h3><button id="btn-clear-log" class="link-btn">Bersihkan</button></div>
+          <ul id="log-list" class="log-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Kontrol Manual -->
+    <section id="kontrol" class="katalog reveal" style="padding-top: 2rem">
+      <div class="bento-grid">
+        <div class="project-card glass toggle-card">
+          <div class="toggle-info">
+            <div class="card-icon"><i class="bx bx-bulb"></i></div>
+            <div>
+              <h3>Lampu UV Pemanas</h3>
+              <p id="status-uv">Status: Mati</p>
+            </div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-uv" />
+            <span class="slider-switch round"></span>
+          </label>
+        </div>
+        <div class="project-card glass toggle-card">
+          <div class="toggle-info">
+            <div class="card-icon"><i class="bx bx-spray-can"></i></div>
+            <div>
+              <h3>Penyemprot Pupuk</h3>
+              <p id="status-pupuk">Status: Mati</p>
+            </div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-pupuk" />
+            <span class="slider-switch round"></span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Ekonomi Petani (FITUR BARU) -->
+    <section id="ekonomi" class="katalog reveal">
+      <div class="section-header">
+        <h2>Pusat <span class="gradient-text">Ekonomi Petani</span></h2>
+        <p>Hitung perkiraan pendapatan, biaya, dan laba bersih panen. Semua angka bisa Anda ubah sesuai kondisi kebun sendiri.</p>
+      </div>
+      <div class="bento-grid">
+        <!-- Info Harga Pasar -->
+        <div class="project-card glass">
+          <div class="card-icon"><i class="bx bx-line-chart"></i></div>
+          <h3>Contoh Harga Komoditas (Lampung)</h3>
+          <div style="margin-top: 1rem">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 10px">
+              <span>Kopi Robusta</span>
+              <strong style="color: #34d399">Rp 45.000 / kg</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between">
+              <span>Lada Hitam</span>
+              <strong style="color: #34d399">Rp 60.000 / kg</strong>
+            </div>
+          </div>
+          <p class="note">Angka contoh untuk simulasi, bukan harga pasar real-time. Harga asli berubah-ubah: cek ke koperasi, pengepul, atau pasar setempat sebelum mengambil keputusan.</p>
+        </div>
+        <!-- Kalkulator Panen -->
+        <div class="project-card glass card-large">
+          <div class="card-icon"><i class="bx bx-calculator"></i></div>
+          <h3>Kalkulator Estimasi Laba Panen</h3>
+          <div class="calc-grid">
+            <label>Tanaman<select id="jenis-tanaman"><option value="kopi">Kopi Robusta</option><option value="lada">Lada Hitam</option></select></label>
+            <label>Luas lahan (hektar)<input type="number" id="luas-lahan" min="0" step="0.1" placeholder="mis. 2" /></label>
+            <label>Hasil panen (kg/hektar)<input type="number" id="hasil-ha" min="0" /></label>
+            <label>Harga jual (Rp/kg)<input type="number" id="harga-kg" min="0" /></label>
+            <label>Biaya produksi (Rp/hektar)<input type="number" id="biaya-ha" min="0" /></label>
+          </div>
+          <p class="note">Nilai awal adalah asumsi contoh. Biaya meliputi pupuk, tenaga kerja, perawatan, dan angkut. Ganti dengan angka Anda.</p>
+          <button id="btn-hitung" class="btn-primary" style="padding: 10px 20px; margin-top: 1rem; align-self: flex-start">Hitung</button>
+          <div id="hasil-box" class="hasil-box">
+            <div><span>Pendapatan kotor</span><strong id="out-pendapatan">Rp 0</strong></div>
+            <div><span>Total biaya</span><strong id="out-biaya">Rp 0</strong></div>
+            <div class="laba"><span>Estimasi laba bersih</span><strong id="hasil-kalkulator" class="gradient-text">Rp 0</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Statistik Dampak -->
+    <section id="dampak" class="katalog reveal">
+      <div class="section-header">
+        <div class="impact-badge">Bukti Nyata</div>
+        <h2>Dampak <span class="gradient-text">TaniTech</span> di Lapangan</h2>
+        <p>Angka yang berbicara lebih keras dari kata-kata. Teknologi kami telah mengubah cara bertani.</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card glass reveal-stat">
+          <div class="stat-icon-wrap" style="--icon-color: #34d399; --icon-bg: rgba(52,211,153,0.12)">
+            <i class="bx bx-droplet"></i>
+          </div>
+          <div class="stat-number">
+            <span class="counter" data-target="500" data-suffix="L">0</span>
+          </div>
+          <div class="stat-label">Air Dihemat per Musim</div>
+          <div class="stat-desc">Irigasi otomatis mencegah pemborosan air berlebih</div>
+          <div class="stat-bar"><div class="stat-bar-fill" style="--bar-color: #34d399; width: 85%"></div></div>
+        </div>
+
+        <div class="stat-card glass reveal-stat">
+          <div class="stat-icon-wrap" style="--icon-color: #f59e0b; --icon-bg: rgba(245,158,11,0.12)">
+            <i class="bx bx-trending-up"></i>
+          </div>
+          <div class="stat-number">
+            <span class="counter" data-target="32" data-suffix="%">0</span>
+          </div>
+          <div class="stat-label">Peningkatan Hasil Panen</div>
+          <div class="stat-desc">Kelembapan optimal sepanjang waktu = panen maksimal</div>
+          <div class="stat-bar"><div class="stat-bar-fill" style="--bar-color: #f59e0b; width: 72%"></div></div>
+        </div>
+
+        <div class="stat-card glass reveal-stat">
+          <div class="stat-icon-wrap" style="--icon-color: #3b82f6; --icon-bg: rgba(59,130,246,0.12)">
+            <i class="bx bx-group"></i>
+          </div>
+          <div class="stat-number">
+            <span class="counter" data-target="200" data-suffix="+">0</span>
+          </div>
+          <div class="stat-label">Petani Terbantu</div>
+          <div class="stat-desc">Dari petani kecil hingga kebun produktif modern</div>
+          <div class="stat-bar"><div class="stat-bar-fill" style="--bar-color: #3b82f6; width: 65%"></div></div>
+        </div>
+
+        <div class="stat-card glass reveal-stat">
+          <div class="stat-icon-wrap" style="--icon-color: #a78bfa; --icon-bg: rgba(167,139,250,0.12)">
+            <i class="bx bx-time-five"></i>
+          </div>
+          <div class="stat-number">
+            <span class="counter" data-target="24" data-suffix="/7">0</span>
+          </div>
+          <div class="stat-label">Pemantauan Tanpa Henti</div>
+          <div class="stat-desc">Sensor bekerja siang dan malam tanpa jeda istirahat</div>
+          <div class="stat-bar"><div class="stat-bar-fill" style="--bar-color: #a78bfa; width: 100%"></div></div>
+        </div>
+
+        <div class="stat-card glass reveal-stat">
+          <div class="stat-icon-wrap" style="--icon-color: #f87171; --icon-bg: rgba(248,113,113,0.12)">
+            <i class="bx bx-money"></i>
+          </div>
+          <div class="stat-number">
+            <span class="counter" data-target="45" data-suffix="%">0</span>
+          </div>
+          <div class="stat-label">Pengurangan Biaya Operasional</div>
+          <div class="stat-desc">Hemat tenaga kerja dan biaya air secara signifikan</div>
+          <div class="stat-bar"><div class="stat-bar-fill" style="--bar-color: #f87171; width: 78%"></div></div>
+        </div>
+
+        <div class="stat-card glass reveal-stat">
+          <div class="stat-icon-wrap" style="--icon-color: #34d399; --icon-bg: rgba(52,211,153,0.12)">
+            <i class="bx bx-leaf"></i>
+          </div>
+          <div class="stat-number">
+            <span class="counter" data-target="2" data-suffix=" SDG">0</span>
+          </div>
+          <div class="stat-label">Target SDG Tercapai</div>
+          <div class="stat-desc">Berkontribusi pada SDG 2 (Pangan) dan SDG 9 (Inovasi)</div>
+          <div class="stat-bar"><div class="stat-bar-fill" style="--bar-color: #34d399; width: 90%"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Edukasi SDG -->
+    <section id="edukasi" class="katalog reveal">
+      <div class="section-header">
+        <h2>Dampak Sosial <span class="gradient-text">(SDG)</span></h2>
+      </div>
+      <div class="accordion-container">
+        <div class="accordion-item glass">
+          <button class="accordion-header">SDG 2: Mengakhiri Kelaparan <i class="bx bx-chevron-down"></i></button>
+          <div class="accordion-content">
+            <p>Sistem pintar ini menjaga tanaman tetap hidup walau musim kemarau, sehingga panen aman dan pasokan makanan untuk masyarakat tetap tersedia.</p>
+          </div>
+        </div>
+        <div class="accordion-item glass">
+          <button class="accordion-header">SDG 9: Inovasi Infrastruktur <i class="bx bx-chevron-down"></i></button>
+          <div class="accordion-content">
+            <p>Memberikan teknologi canggih (HP dan Sensor) kepada petani desa agar mereka tidak kalah dengan industri modern.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer glass">
+      <p>&copy; 2026 TaniTech Project. Membantu Petani Naik Kelas.</p>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" aria-label="Kembali ke atas" title="Kembali ke atas">
+      <i class="bx bx-chevron-up"></i>
+    </button>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
